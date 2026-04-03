@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Management System</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="porsche-styles.css">
+    <link rel="stylesheet" href="admin-fixes.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Car Management System</h1>
+            <div class="nav-links">
+                <a href="#" onclick="showSection('home')">Home</a>
+                <a href="#" onclick="showSection('cars')">View Cars</a>
+                <a href="#" onclick="showSection('contact')">Contact</a>
+                <a href="#" onclick="showSection('admin')">Admin</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <div class="container">
+            <h2>Car Management System</h2>
+            <p class="section-subtitle">Discover, manage, and connect with our premium car inventory</p>
+            <div class="feature-cards">
+                <div class="card" onclick="showSection('cars')">
+                    <h3>View Cars</h3>
+                    <p>Browse available cars with like functionality</p>
+                </div>
+                <div class="card" onclick="showSection('contact')">
+                    <h3>Contact Us</h3>
+                    <p>Get in touch with our team</p>
+                </div>
+                <div class="card" onclick="showSection('admin')">
+                    <h3>Admin Panel</h3>
+                    <p>Manage car inventory and view statistics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cars Section -->
+    <section id="cars" class="section">
+        <div class="container">
+            <h2>Discover Cars</h2>
+            <p class="section-subtitle">Browse our curated collection of premium vehicles</p>
+            <div id="carListings"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <p class="section-subtitle">Connect with our premium automotive specialists</p>
+            
+            <div class="contact-content">
+                <div class="contact-form-wrapper">
+                    <form id="contactUsForm" class="form-card">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">Full Name</label>
+                                <input type="text" id="contactName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email Address</label>
+                                <input type="email" id="contactEmail" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactPhone">Phone Number</label>
+                                <input type="tel" id="contactPhone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactSubject">Subject</label>
+                                <select id="contactSubject" required>
+                                    <option value="">Select Subject</option>
+                                    <option value="inquiry">Vehicle Inquiry</option>
+                                    <option value="service">Service Request</option>
+                                    <option value="partnership">Partnership</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" rows="5" placeholder="Tell us about your automotive needs..." required></textarea>
+                        </div>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="info-card">
+                        <h3>Visit Our Showroom</h3>
+                        <p>123 Premium Drive<br>Luxury District<br>City, State 12345</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Contact Information</h3>
+                        <p>Phone: +1 (555) 123-4567<br>Email: info@carmanagement.com<br>Hours: Mon-Sat 9AM-7PM</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Follow Us</h3>
+                        <div class="social-links">
+                            <a href="#">Instagram</a>
+                            <a href="#">Facebook</a>
+                            <a href="#">Twitter</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Section -->
+    <section id="admin" class="section">
+        <!-- Login Section -->
+        <div id="loginSection" class="container">
+            <h2>Admin Access</h2>
+            <p class="section-subtitle">Secure login for administrators</p>
+            <form id="loginForm" class="form-card">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminSection" class="container" style="display: none;">
+            <div class="header">
+                <h2>Admin Dashboard</h2>
+                <button id="logoutBtn">Logout</button>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-section">
+                <h3>Dashboard Overview</h3>
+                <div id="mostLikedCar"></div>
+                <div id="studentCount"></div>
+            </div>
+
+            <!-- Car Management Form -->
+            <div class="form-section">
+                <h3 id="formTitle">Add New Vehicle</h3>
+                <form id="carForm">
+                    <input type="hidden" id="editIndex" value="">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="carName">Car Name:</label>
+                            <input type="text" id="carName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mileage">Mileage:</label>
+                            <input type="number" id="mileage" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="year">Year:</label>
+                            <input type="number" id="year" min="1900" max="2030" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="condition">Condition:</label>
+                            <select id="condition" required>
+                                <option value="">Select Condition</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                                <option value="Poor">Poor</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="accident">Accident:</label>
+                            <select id="accident" required>
+                                <option value="">Select Option</option>
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pictureUrl">Picture URL:</label>
+                            <input type="url" id="pictureUrl">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitBtn">Add Car</button>
+                    <button type="button" id="cancelBtn" style="display: none;">Cancel</button>
+                </form>
+            </div>
+
+            <!-- Car Inventory -->
+            <div class="cars-section">
+                <h3>Vehicle Inventory</h3>
+                <div id="adminCarsList"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Contact Us</h3>
+            <form id="contactForm">
+                <input type="hidden" id="selectedCar" value="">
+                <div class="form-group">
+                    <label for="userPhone">Phone:</label>
+                    <input type="tel" id="userPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">Email:</label>
+                    <input type="email" id="userEmail" required>
+                </div>
+                <button type="submit">Send Inquiry</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- YouTube Video Corner -->
+    <div id="youtubeCorner" class="youtube-corner">
+        <iframe 
+            src="https://www.youtube.com/embed/o_aZqGMN6SE?autoplay=1&mute=1&loop=1&playlist=o_aZqGMN6SE&controls=0&showinfo=0&rel=0&modestbranding=1" 
+            frameborder="0" 
+            allow="autoplay; encrypted-media" 
+            allowfullscreen>
+        </iframe>
+        <button class="video-close" onclick="closeYouTube()">
+            ✕
+        </button>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

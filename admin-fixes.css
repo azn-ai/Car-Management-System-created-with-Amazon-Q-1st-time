@@ -1,0 +1,181 @@
+/* Admin Dashboard Fixes */
+
+/* YouTube Corner Video */
+.youtube-corner {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 320px;
+    height: 180px;
+    z-index: 1000;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    background: #000;
+}
+
+.youtube-corner:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.youtube-corner iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.video-close {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #666666;
+    border: none;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+}
+
+.video-close:hover {
+    background: #333333;
+    transform: scale(1.1);
+}
+
+/* Admin Dashboard Text Fixes */
+.stats-section {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    border-radius: 8px !important;
+}
+
+.stats-section h3 {
+    color: #000000 !important;
+    font-weight: 600 !important;
+}
+
+.stats-section div {
+    color: #333333 !important;
+    font-weight: 400 !important;
+}
+
+.form-section {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    border-radius: 8px !important;
+}
+
+.form-section h3 {
+    color: #000000 !important;
+    font-weight: 600 !important;
+}
+
+.form-section label {
+    color: #333333 !important;
+    font-weight: 500 !important;
+}
+
+.form-section input, .form-section select {
+    color: #000000 !important;
+    border-bottom: 1px solid #333333 !important;
+}
+
+.form-section input:focus, .form-section select:focus {
+    border-bottom-color: #000000 !important;
+    box-shadow: 0 1px 0 0 #000000 !important;
+}
+
+.car-item {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    border-left: 4px solid #333333 !important;
+    border-radius: 8px !important;
+}
+
+.car-item:hover {
+    background: rgba(255, 255, 255, 1) !important;
+    border-left-color: #000000 !important;
+}
+
+.car-item .car-name {
+    color: #000000 !important;
+}
+
+.car-item .detail-label {
+    color: #333333 !important;
+}
+
+.car-item .detail-item {
+    color: #666666 !important;
+}
+
+/* Button Color Fixes */
+.edit-btn {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #cccccc !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+}
+
+.edit-btn:hover {
+    background: #f0f0f0 !important;
+    border-color: #999999 !important;
+}
+
+.delete-btn {
+    background: #666666 !important;
+    color: #ffffff !important;
+    border: 1px solid #666666 !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+}
+
+.delete-btn:hover {
+    background: #333333 !important;
+    border-color: #333333 !important;
+}
+
+#logoutBtn {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+}
+
+#logoutBtn:hover {
+    background: #333333 !important;
+    border-color: #333333 !important;
+}
+
+#cancelBtn {
+    background: #cccccc !important;
+    color: #000000 !important;
+    border: 1px solid #cccccc !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+}
+
+#cancelBtn:hover {
+    background: #999999 !important;
+    color: #ffffff !important;
+    border-color: #999999 !important;
+}
+
+@media (max-width: 768px) {
+    .youtube-corner {
+        width: 280px;
+        height: 158px;
+        bottom: 16px;
+        right: 16px;
+    }
+}
